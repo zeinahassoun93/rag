@@ -26,6 +26,7 @@ graph LR
 - AI Models:
     - Embedding: Google text-embedding-004
     - Generation: Google gemini-3-flash
+- Frontend: Streamlit
 
 🚀 How to Run
 
@@ -45,7 +46,7 @@ graph LR
     python -m venv venv <br>
     source venv/bin/activate  # Windows: venv\Scripts\activate
 
-    ###### Install dependencies
+    ##### Install dependencies
     pip install -r requirements.txt
 
 3. Configuration <br>
@@ -61,7 +62,13 @@ graph LR
 4. Usage<br>
     Step 1: Start the Database<br>
         docker-compose up -d<br>
-    Step 2: Ingest Data Place your PDF in data/raw/sample.pdf and run:<br>
-        python src/ingestion/ingest.py<br>
-    Step 3: Ask a Question Run the RAG pipeline:<br>
-        python src/app/rag.py
+    Step 2: Launch the Web UI (Recommended)
+        streamlit run src/app/ui.py
+        - Opens automatically in your browser.
+        - Supports uploading new PDFs.
+        - Allows switching between previously uploaded files.
+    Step 3: Run via CLI (Optional) If you prefer the terminal:
+        # Ingest a specific file
+            python src/ingestion/ingest.py
+        # Ask a question
+            python src/app/rag.py
