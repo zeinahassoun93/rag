@@ -62,13 +62,17 @@ graph LR
 4. Usage<br>
     Step 1: Start the Database<br>
         docker-compose up -d<br>
+        
     Step 2: Launch the Web UI (Recommended)<br>
         streamlit run src/app/ui.py<br>
         - Opens automatically in your browser.<br>
         - Supports uploading new PDFs.<br>
         - Allows switching between previously uploaded files.<br>
+        
     Step 3: Run via CLI (Optional) If you prefer the terminal:<br>
+    
         # Ingest a specific file<br>
             python src/ingestion/ingest.py<br>
+            
         # Ask a question<br>
             python src/app/rag.py
