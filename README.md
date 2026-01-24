@@ -34,34 +34,34 @@ graph LR
     - Python 3.10+ installed.
     - A Google AI Studio API Key (Free).
 
-2. Setup
+2. Setup <br>
     Clone the repo and set up the environment:
 
-    # Clone repository
-    git clone https://github.com/zeinahassoun93/rag.git
+    #####  Clone repository
+    git clone https://github.com/zeinahassoun93/rag.git <br>
     cd rag
 
-    # Create virtual environment
-    python -m venv venv
+    #####  Create virtual environment
+    python -m venv venv <br>
     source venv/bin/activate  # Windows: venv\Scripts\activate
 
-    # Install dependencies
+    ###### Install dependencies
     pip install -r requirements.txt
 
-3. Configuration
-    Create a .env file in the root directory:
+3. Configuration <br>
+    Create a .env file in the root directory:<br>
 
-    POSTGRES_USER=admin
-    POSTGRES_PASSWORD=adminpassword
-    POSTGRES_DB=rag_db
-    POSTGRES_HOST=localhost
-    POSTGRES_PORT=5432
+    POSTGRES_USER=admin <br>
+    POSTGRES_PASSWORD=adminpassword<br>
+    POSTGRES_DB=rag_db<br>
+    POSTGRES_HOST=localhost<br>
+    POSTGRES_PORT=5432<br>
     GOOGLE_API_KEY=your_google_api_key_here
 
-4. Usage
-    Step 1: Start the Database
-        docker-compose up -d
-    Step 2: Ingest Data Place your PDF in data/raw/sample.pdf and run:
-        python src/ingestion/ingest.py
-    Step 3: Ask a Question Run the RAG pipeline:
+4. Usage<br>
+    Step 1: Start the Database<br>
+        docker-compose up -d<br>
+    Step 2: Ingest Data Place your PDF in data/raw/sample.pdf and run:<br>
+        python src/ingestion/ingest.py<br>
+    Step 3: Ask a Question Run the RAG pipeline:<br>
         python src/app/rag.py
