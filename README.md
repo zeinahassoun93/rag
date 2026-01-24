@@ -14,10 +14,8 @@ graph LR
     
     E[User Question] -->|Vector Search| D
     D -->|Retrieve Context| F[LLM Construction]
-    F -->|Context + Prompt| G[Google Gemini 1.5]
+    F -->|Context + Prompt| G[Google Gemini 3]
     G -->|Answer| H[Final Output]
-
-Tech Stack
 
 - Language: Python 3.10+
 - Orchestration: Docker & Docker Compose
@@ -38,7 +36,7 @@ Tech Stack
     Clone the repo and set up the environment:
 
     # Clone repository
-    git clone [https://github.com/zeinahassoun93/rag.git](https://github.com/zeinahassoun93/rag.git)
+    git clone https://github.com/zeinahassoun93/rag.git
     cd rag
 
     # Create virtual environment
