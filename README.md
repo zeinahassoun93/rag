@@ -37,33 +37,32 @@ graph LR
 
 2. Setup <br>
     Clone the repo and set up the environment:
-
     #####  Clone repository
-    git clone https://github.com/zeinahassoun93/rag.git <br>
-    cd rag
-
+       git clone https://github.com/zeinahassoun93/rag.git <br>
+       cd rag
     #####  Create virtual environment
-    python -m venv venv <br>
-    source venv/bin/activate  # Windows: venv\Scripts\activate
-
+       python -m venv venv <br>
+       source venv/bin/activate  # Windows: venv\Scripts\activate
     ##### Install dependencies
-    pip install -r requirements.txt
+        pip install -r requirements.txt
 
-3. Configuration <br>
-    Create a .env file in the root directory:<br>
+4. Configuration <br>
+    Create a .env file in the root directory:
+    
+       POSTGRES_USER=admin<br>
+       POSTGRES_PASSWORD=adminpassword<br>
+       POSTGRES_DB=rag_db<br>
+       POSTGRES_HOST=localhost<br>
+       POSTGRES_PORT=5432<br>
+       GOOGLE_API_KEY=your_google_api_key_here
 
-    POSTGRES_USER=admin <br>
-    POSTGRES_PASSWORD=adminpassword<br>
-    POSTGRES_DB=rag_db<br>
-    POSTGRES_HOST=localhost<br>
-    POSTGRES_PORT=5432<br>
-    GOOGLE_API_KEY=your_google_api_key_here
-
-4. Usage<br>
+5. Usage<br>
     Step 1: Start the Database<br>
-        docker-compose up -d<br>
+    
+       docker-compose up -d
         
     Step 2: Launch the Web UI (Recommended)<br>
+    
         streamlit run src/app/ui.py<br>
         - Opens automatically in your browser.<br>
         - Supports uploading new PDFs.<br>
