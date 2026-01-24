@@ -17,7 +17,7 @@ graph LR
     F -->|Context + Prompt| G[Google Gemini 1.5]
     G -->|Answer| H[Final Output]
 
-🛠 Tech Stack
+Tech Stack
 
 - Language: Python 3.10+
 - Orchestration: Docker & Docker Compose
