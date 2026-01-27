@@ -1,10 +1,15 @@
-# RAG Knowledge Engine
+# 🧠 RAG Knowledge Engine
 
-An end-to-end Retrieval-Augmented Generation (RAG) pipeline built with **Python**, **LangChain**, **Postgres (pgvector)**, and **Google Gemini**.
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![LangChain](https://img.shields.io/badge/LangChain-Framework-orange?logo=langchain&logoColor=white)](https://www.langchain.com/)
+[![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
+[![Docker](https://img.shields.io/badge/Deployment-Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-This system ingests unstructured data (PDFs), converts them into vector embeddings, stores them in a vector database, and uses an LLM to answer user questions based *only* on that specific data.
+### 📝 Overview
+This is an end-to-end **Retrieval-Augmented Generation (RAG)** pipeline designed to answer questions based on private, unstructured data.
 
-## Architecture
+Unlike standard LLMs that can hallucinate, this engine retrieves precise context from your PDF documents before generating an answer. It leverages **Google's Gemini-3-Flash** for high-speed inference and **PostgreSQL (pgvector)** for enterprise-grade vector storage.
+### 🏗️ Architecture
 
 ```mermaid
 graph LR
@@ -17,8 +22,13 @@ graph LR
     F -->|Context + Prompt| G[Google Gemini 3]
     G -->|Answer| H[Final Output]
 ```
-🛠 Tech Stack
+### ✨ Key Features
+- Advanced Embeddings: Uses google-text-embedding-004 for high-quality semantic search.
+- Vector Storage: Implements pgvector within PostgreSQL for scalable similarity search.
+- Interactive UI: Built with Streamlit for easy document upload and Q&A.
+- Containerized: Fully Dockerized environment for consistent deployment.
 
+### 🛠 Tech Stack
 - Language: Python 3.10+
 - Orchestration: Docker & Docker Compose
 - Vector Database: PostgreSQL with pgvector extension
@@ -27,51 +37,51 @@ graph LR
     - Embedding: Google text-embedding-004
     - Generation: Google gemini-3-flash
 - Frontend: Streamlit
+  
+### 📂 Project Structure
+    rag/
+    ├── data/raw/            # Storage for uploaded PDF documents
+    ├── src/
+    │   ├── app/             # Application logic (Streamlit UI & RAG chain)
+    │   ├── ingestion/       # Scripts for loading & embedding PDFs
+    ├── docker-compose.yml   # Database service configuration
+    └── requirements.txt     # Python dependencies
+### 🚀 How to Run
 
-🚀 How to Run
-
-1. Prerequisites
+#### 1. Prerequisites
     - Docker Desktop installed and running.
     - Python 3.10+ installed.
     - A Google AI Studio API Key (Free).
 
-2. Setup <br>
-    Clone the repo and set up the environment:
-    #####  Clone repository
-       git clone https://github.com/zeinahassoun93/rag.git <br>
-       cd rag
-    #####  Create virtual environment
-       python -m venv venv <br>
-       source venv/bin/activate  # Windows: venv\Scripts\activate
-    ##### Install dependencies
+#### 2. Setup: Clone the repo and set up the environment
+    # Clone repository
+        git clone https://github.com/zeinahassoun93/rag.git <br>
+        cd rag
+    # Create virtual environment
+        python -m venv venv <br>
+        source venv/bin/activate  # Windows: venv\Scripts\activate
+    # Install dependencies
         pip install -r requirements.txt
 
-4. Configuration <br>
-    Create a .env file in the root directory:
-    
-       POSTGRES_USER=admin<br>
-       POSTGRES_PASSWORD=adminpassword<br>
-       POSTGRES_DB=rag_db<br>
-       POSTGRES_HOST=localhost<br>
-       POSTGRES_PORT=5432<br>
+#### 3. Configuration: Create a .env file in the root directory
+       POSTGRES_USER=admin
+       POSTGRES_PASSWORD=adminpassword
+       POSTGRES_DB=rag_db
+       POSTGRES_HOST=localhost
+       POSTGRES_PORT=5432
        GOOGLE_API_KEY=your_google_api_key_here
 
-5. Usage<br>
-    Step 1: Start the Database<br>
-    
-       docker-compose up -d
-        
-    Step 2: Launch the Web UI (Recommended)<br>
-    
-        streamlit run src/app/ui.py<br>
-        - Opens automatically in your browser.<br>
-        - Supports uploading new PDFs.<br>
-        - Allows switching between previously uploaded files.<br>
-        
-    Step 3: Run via CLI (Optional) If you prefer the terminal:<br>
-    
-        # Ingest a specific file<br>
-            python src/ingestion/ingest.py<br>
+#### 5. Usage
+###### Step 1: Start the Database
+    docker-compose up -d
+###### Step 2: Launch the Web UI (Recommended)
+    streamlit run src/app/ui.py<br>
+- Opens automatically in your browser.
+- Supports uploading new PDFs.
+- Allows switching between previously uploaded files.
+###### Step 3: Run via CLI (Optional) If you prefer the terminal:
+    # Ingest a specific file
+        python src/ingestion/ingest.py
             
-        # Ask a question<br>
-            python src/app/rag.py
+    # Ask a question<br>
+        python src/app/rag.py
