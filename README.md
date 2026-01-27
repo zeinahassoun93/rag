@@ -71,7 +71,7 @@ graph LR
        POSTGRES_PORT=5432
        GOOGLE_API_KEY=your_google_api_key_here
 
-#### 5. Usage
+#### 4. Usage
 ###### Step 1: Start the Database
     docker-compose up -d
 ###### Step 2: Launch the Web UI (Recommended)
