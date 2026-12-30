@@ -11,7 +11,7 @@ from langchain_core.documents import Document
 
 
 DB_CONNECTION = "postgresql+psycopg2://admin:adminpassword@localhost:5432/rag_db"
-COLLECTION_NAME = "project_documents"
+COLLECTION_NAME = "project_documents_v2"
 
 def ingest_pdf(file_path: str):
 
@@ -33,7 +33,7 @@ def ingest_pdf(file_path: str):
     print(f"Splitted into {len(chunks)} chunks.")
 
     print("Step 3: Embedding and Storing")
-    embeddings = GoogleGenerativeAIEmbeddings(model= "models/text-embedding-004")
+    embeddings = GoogleGenerativeAIEmbeddings(model= "models/gemini-embedding-001")
 
     # This line send the text to OpenAI and gets numbers
     # connect to postgres

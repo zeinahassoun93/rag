@@ -9,7 +9,7 @@ from langchain_core.output_parsers import StrOutputParser
 load_dotenv()
 
 DB_CONNECTION = f"postgresql+psycopg2://{os.getenv('POSTGRES_USER')}:{os.getenv('POSTGRES_PASSWORD')}@{os.getenv('POSTGRES_HOST')}:{os.getenv('POSTGRES_PORT')}/{os.getenv('POSTGRES_DB')}"
-COLLECTION_NAME = "project_documents"
+COLLECTION_NAME = "project_documents_v2"
 
 def format_docs(docs):
     """
@@ -20,7 +20,7 @@ def format_docs(docs):
 def run_rag_pipeline(question: str):
     print(f"Asking RAG System: '{question}'\n")
 
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
     vector_store = PGVector(
         embeddings=embeddings,

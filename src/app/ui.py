@@ -16,7 +16,7 @@ from langchain_core.output_parsers import StrOutputParser
 load_dotenv()
 
 DB_CONNECTION = f"postgresql+psycopg2://{os.getenv('POSTGRES_USER')}:{os.getenv('POSTGRES_PASSWORD')}@{os.getenv('POSTGRES_HOST')}:{os.getenv('POSTGRES_PORT')}/{os.getenv('POSTGRES_DB')}"
-COLLECTION_NAME = "project_documents"
+COLLECTION_NAME = "project_documents_v2"
 
 def get_uploaded_files():
    
@@ -26,8 +26,15 @@ def get_uploaded_files():
         conn = psycopg2.connect(raw_db_url)
         cur = conn.cursor()
         
-        query = "SELECT DISTINCT cmetadata->>'source' FROM langchain_pg_embedding;"
-        cur.execute(query)
+        # query = "SELECT DISTINCT cmetadata->>'source' FROM langchain_pg_embedding;"
+        # cur.execute(query)
+        query = """
+            SELECT DISTINCT e.cmetadata->>'source'
+            FROM langchain_pg_embedding e
+            JOIN langchain_pg_collection c ON e.collection_id = c.uuid
+            WHERE c.name = %s;
+            """
+        cur.execute(query, (COLLECTION_NAME,))
         files = [row[0] for row in cur.fetchall() if row[0] is not None]
         
         cur.close()
@@ -39,7 +46,7 @@ def get_uploaded_files():
 
 def get_rag_chain(target_source_path):
     
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
     vector_store = PGVector(
         embeddings=embeddings,
